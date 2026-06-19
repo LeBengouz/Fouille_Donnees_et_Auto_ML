@@ -50,7 +50,7 @@ Nous avons créé une nouvelle variable `GA` (Group Age) à partir de la date de
 **Résultats :**  
 Chaque joueur est désormais associé à une catégorie d’âge; Nous avions remarqué qu'il n'y avait aucune valeur manquante pour les âges et la version du jeu est toujours la même dans nos données. Cette nouvelle variable `GA` sera particulièrement utile pour les analyses statistiques et les visualisations ultérieures. On peut par exemple visualiser la répartition des groupes d'âge dans le dataset :
 
-![Histogramme de la distribution des groupes d’âge](images/repartition_GA.png)
+![Histogramme de la distribution des groupes d’âge](../images/repartition_GA.png)
 
 ---
 
@@ -68,7 +68,7 @@ où le poids est exprimé en kilogrammes et la taille en centimètres. Ici aussi
 **Résultats :**  
 Une nouvelle colonne numérique `BMI` est désormais disponible pour l’ensemble des joueurs. Le BMI permettra d’évaluer la condition physique globale d’un joueur. Peut-être que les algorithmes pourront faire des déductions de ce nouvel indicateur : c'est une aggrégation de variables que nous avions déjà.
 
-![Statistiques descriptives de la variable BMI](images/repartition_BMI.png)
+![Statistiques descriptives de la variable BMI](../images/repartition_BMI.png)
 
 Au regard de la répartition (Gaussienne), l'ensemble des joueurs du dataset sont en grande forme.
 
@@ -192,8 +192,8 @@ Cela donne une idée de la concentration des joueurs par tranches de valeurs. Vo
 
 Ces données statistiques nous serviront alors pour la discrétisation. On peut de plus observer la répartition des values et wages pour comprendre nos données :
 
-![courbes value](/images/repartition_value.png)
-![courbes wages](/images/repartition_wage.png)
+![courbes value](../images/repartition_value.png)
+![courbes wages](../images/repartition_wage.png)
 
 Il me semble important de ne pas avoir des catégories remplies de manière égale : Si un salaire esr un outlier, c'est un indicateur d'un joueur excellent. On voudrait que la classe elite rende compte de la nature exceptionnelle du joueur et ne soit pas également remplie que les autres. A l'inverse, les classes low et medium devraient être très remplis car une grande partie de la population. Comment discrétiser en gardant ces propriétés.
 
@@ -228,8 +228,8 @@ Nous avons donc pu déterminer les bornes des catégories.
 **Résultats :**  
 Chaque joueur est désormais associé à une catégorie de valeur (`DValue`) et une catégorie de salaire (`DWAGE`).
 
-![Distribution des joueurs par catégorie de DValue](images/repartition_DValue.png)
-![Distribution des joueurs par catégorie de DWage](images/repartition_DWage.png)
+![Distribution des joueurs par catégorie de DValue](../images/repartition_DValue.png)
+![Distribution des joueurs par catégorie de DWage](../images/repartition_DWage.png)
 
 ---
 
@@ -352,13 +352,13 @@ Voici les attributs intéressants qu’on a travaillés jusqu’ici et qu’il e
 
 Nous avons déjà abordé l'ensemble des valeurs de ces variables précédemment. Cependant, dans le code figure l'ensemble des moyennes, medianes et observations de bases des attributs numériques de ces variables. Nous avons déjà vu comment se répartissent les salaires. Cependant, il peut être intéressant de voir sous forme de boxplot la répartition de l'âge :
 
-![boxplot age](images/boxplot_age.png)
+![boxplot age](../images/boxplot_age.png)
 
 On observe par exemple que la moitié des joueurs a moins de 25 ans, l'autre moitié plus. La boîte représente environ les 50 % des âges les plus fréquents. Ces joueurs ont en majorité entre ~21 et ~30 ans, ce qui correspond à la tranche d’âge active en football professionnel. Les moustaches s'étendent approximativement de 17 à 37 ans : ce sont des valeurs peu fréquentes. Les footballers de plus de 39 ans sont des outleirs. 
 
 En revanche, il y a d'autres attributs dont nous pourrions parler et observer la distribution. Par exemple, comparons le nombre de gauchers et droitiers (variable catégorielle) :
 
-![histplot pieds](images/repartition_pieds.png)
+![histplot pieds](../images/repartition_pieds.png)
 
 On n'observe une prévalence des gauchers dans le milieu du foot par rapport au reste de la population. En effet, dans la pupulation mondiale, 10% des hommes sont gauchers. En revanche, dans notre dataset le pourcentage de gauchers est de 24.56%. Il y a donc en proportion plus de gauchers dans le monde du foot que dans le reste de la population. Les gauchers ont peut-être un léger avantage quand à l'accès à certains posts du bon côté du terrain. En revanche, cela n'a peut-être pas de grand impact sur le niveau du joueur dans ce dataset.
 
@@ -371,12 +371,12 @@ On peut aussi observer la répartition de la vitesse de sprint des joueurs. On p
 - Les joueurs très rapides (>90) sont rares et donc potentiellement décisifs pour certains posts. 
 - Les joueurs très lents (<40) sont probablement des gardiens, défenseurs centraux ou joueurs en fin de carrière.
 
-![sprint speed](images/sprint_speed.png)
+![sprint speed](../images/sprint_speed.png)
 
 
 Enfin, on peut effectuer des sunflower plot pour observer deux variables numériques continues. On peut par exemple observer l'équilibre des joueurs selon leur score d'attaque et de défense pour savoir si les joueurs sont plutôt spécialisés ou bien équilibrés.
 
-![sunflower_attaque_defense](images/sunflower_attaque_defense.png)
+![sunflower_attaque_defense](../images/sunflower_attaque_defense.png)
 
 On peut donc observer :
 - Groupe principal (milieu-droit du graphique) : Zone de forte densité autour de score_attaque ≈ 60 et score_defense ≈ 50. Cela représente la majorité des joueurs, qui ont des scores moyens à bons en attaque et défense.
@@ -397,7 +397,7 @@ On peut noter que certains algorithmes de machine learning sont plus performant 
 
 **Observations générales des corrélations:** 
 
-![corr générale](images/correlation_generale.png)
+![corr générale](../images/correlation_generale.png)
 
 - La diagonale est à 1 : c'est la corrélation d'un attribut avec lui-même. Ceci est donc évident et à ne pas prendre en compte
 - On peut d'abord observer un bloc rouge : Les attributs de compétences techniques présentent une forte corrélation positive entre eux (souvent > 0.8). Cela peut s'expliquer par le fait qu'un bon joueur dans un domaine aura surement de bonnes capacités dans les autres aspects du foot. Nous reviendrons en détail sur les attrbitus techniques.*
@@ -416,7 +416,7 @@ Corrélation entre 'overall_rating' et 'value' : 0.58.
 - Cette corrélation positive est modérée. Cela indique qu’il existe un lien significatif mais pas très fort entre la note globale d’un joueur (`overall_rating`) et sa valeur marchande (`value`). 
 - Il doit y avoir d'autres informations qui rentrent en compte pour déterminer la vlue d'un joueur. La note globale ne suffit pas à expliquer la valeur. On peut par exemple spéculer sur d'autres facteurs impactant la value : la popularité d'un joueur peut faire grimper sa valeur marchande. De plus, toutes le positions n'ont peut être pas la même valeur marchande. Lorsqu'on évalue la valeur marchande par poste :
 
-![val par postes](images/val_par_poste.png)
+![val par postes](../images/val_par_poste.png)
 
 On peut se rendre compte que la value moyenne diffère selon les postes. Il est peu étonnanty de constater que les attaquants sont mieux payés en moyenne que les défenseurs. Cela peut confirmer notre hypothèse : la valeur marchande peut être influencée par le poste bien que le joueur ait un très bon rating.
 
@@ -430,7 +430,7 @@ Corrélation entre 'potential' et 'wage' : 0.48.
 
 **Attributs techniques :**
 
-![correlations techniques](images/correlation_attributs_techniques.png)
+![correlations techniques](../images/correlation_attributs_techniques.png)
 
 La matrice révèle une corrélation positive importante entre les attributs techniques liés à des compétences similaires. Par exemple :
 - Dribbling, ball_control, agility, sprint_speed et reactions sont fortement corrélés entre eux.

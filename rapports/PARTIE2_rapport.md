@@ -53,7 +53,7 @@ L’algorithme K-means cherche à partitionner les données en k groupes en mini
 
 Nous avons d’abord appliqué la méthode du coude, en observant l’évolution de l’inertie intra-classe en fonction du nombre de clusters k. On observe sur le graphique le point d’inflexion du graphique qui nous indique le nombre optimal de cluster.
 
-![courbe coude](./images/courbe_coude.png)
+![courbe coude](../images/courbe_coude.png)
 
 
 **Résultat** : On observe que le point d'inflexion est k=4. Le nombre optimal de cluster serait donc de 4. Cela correspond donc à un clusterinng avec 4 groupes.
@@ -62,7 +62,7 @@ Nous avons d’abord appliqué la méthode du coude, en observant l’évolution
 
 Recommençons pour déterminer k avec une seconde méthode. Cette second approche repose sur coefficient de silhouette, qui mesure la cohésion intra-cluster et la séparation inter-clusters. La valeur moyenne du coefficient pour chaque k a été calculée afin d’identifier la valeur optimale.
 
-![evolution coeff silhouette](./images/coeff_silhouette.png)
+![evolution coeff silhouette](../images/coeff_silhouette.png)
 
 **Résultat** : le maximum du score est atteint pour k = 2, Il y aurait donc une meilleure séparation pour 6 clusters.
 
@@ -70,7 +70,7 @@ Recommençons pour déterminer k avec une seconde méthode. Cette second approch
 
 On remarque que C1 présente 4 clusters relativement équilibrés alors que C2 a un cluster 0 aveec seulement 2002 individus contre plus de 15000 dans le second groupe. De plus, nous pouvons mener une analyse comparative entre les clusters obtenus. Le tableau suivant indique le nombre d'invididus d'une classe du clustering C1 se retrouvant dans les classes de C2.
 
-![tableau comapraison clustering](/images/comp_c1_c2.png)
+![tableau comapraison clustering](../images/comp_c1_c2.png)
 
 Ce tableau croisé permet de voir quels groupes se recoupent.
 - Il n'y a aucune personne dans le groupe 0 de c1 et 0 de c2 : donc groupe 0 de c1 = groupe 1 de c2
@@ -97,7 +97,7 @@ Nous avons testé deux autres algorithmes de clustering :
 
 Cet algorithme repose sur le rapprochement des points les uns aux autres.
 
-![nombre clusters dbscan selon epsilon](./images/dbscan.png)
+![nombre clusters dbscan selon epsilon](../images/dbscan.png)
 
 DBSCAN semble échouer fortement ici :
 - Le score silhouette est toujours négatif. On en déduis que les joueurs sont plus proches d’autres clusters que du leur. Le clustering réalisé est donc mauvais
@@ -110,7 +110,7 @@ Il y a peut-être pas assez de variance dans les features pour le dbscan. Il n'a
 
 Voici les résultats de l'expérience avec Ward :
 
-![ward](./images/Ward_silhouette.png)
+![ward](../images/Ward_silhouette.png)
 
 On en déduis que le nombre de cluster optimal ici est 2 puisqu'on obtient avec ce paramètre le meilleur score de silhouette. Avec deux cluster, le score de silhouette est de 0.7 soit bien meilleur que pour d'autres paramètres puisqu'il est plus proche de 1.
 
@@ -118,7 +118,7 @@ On en déduis que le nombre de cluster optimal ici est 2 puisqu'on obtient avec 
 
 On peut réaliser une PCA pour réduire les dimensions à 2 afin de visualiser les données et observer les clusters trouvés par nos différentes méthodes bien qu'il y ait une perte de sens dans les dimensions. On représente ici les clusterings pour chaque méthode où on a obtennu le nombre k optimal et le meilleur score possible.
 
-![visualisation clusterings](./images/Visualisation_clusterings.png)
+![visualisation clusterings](../images/Visualisation_clusterings.png)
 
 On observe bien que Dbscan détermine des clusters très localisés et la plupart des points ne sont pas dans un cluster. Ensuite, on peut comparer le choix de k=4 contre k=2. On observe qu'un des cluster est le même pour les deux méthodes. On a donc un cluster pour k=2 qui correspond à 3 lorsque k=4. Sur la PCA, il semble que l'ensemble ait été coupé verticalement. Globalement, les données après PCA ne sont pas facilement distinguables en clusters à l'oeil nu.
 
@@ -129,7 +129,7 @@ Nous avons utilisé la bibliothèque PyCVI, qui propose une douzaine d’indices
 - Davies–Bouldin (DB) car indique si les cluster sont bien séparés ou bien trop proches
 - Xie–Beni (XB) car de la forme (mesure de la densité intra-cluster)/(Séparation aux autres clusters) 
 
-![comparaison avec pycvi](./images/comparaisons_pycvi.png)
+![comparaison avec pycvi](../images/comparaisons_pycvi.png)
 
 On observe donc sur ces 3 mesures différentes que les k optimaux sont toujours 2. En effet, on cherche à maximiser le silhouette score et minimiser Davies-Bouldin index ainsi que l'index de Xie-Benie. On peut en déduire que pour l'ensemble de ces scores de similarité, le nombre optimal de cluster est 2. Cela correspond bien aux résultats obtenus précédemment. De plus, les visualisations avec PCA pour réduire les dimensions confirment cette manière de diviser en 2 cluster sur ce dataset. En revanche, l'interprétabilité est plus complexe.
 
